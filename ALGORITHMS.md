@@ -46,6 +46,10 @@ Limitation in AAD streaming or message size are subject to ongoing work.
 | Algorithm | Implementation | Notes |
 |-----------|----------------|-------|
 | ECDSA on curve P-256 | [rustcrypto] | |
+| ECDSA on curve P-256 | [software-demo] | using ECDSA plumbing |
+| ECDSA on curve P-256 | [nrf54l15] | providing plumbing |
+| ECDSA on curve P-384 | [nrf54l15] | providing plumbing (no `SignProvider` front-end yet) |
+| ECDSA on curve P-256 | [stm32wba55] | providing plumbing |
 | ECDSA on curve P-256 | [cryptocell] | AI-generated; nRF5340, nRF52840 |
 
 # Hash
@@ -62,6 +66,10 @@ Limitation in AAD streaming or message size are subject to ongoing work.
 | SHA3-256 | [libcrux] | |
 | SHA3-384 | [libcrux] | |
 | SHA3-512 | [libcrux] | |
+| SHA3-224 | [nrf54l15] | |
+| SHA3-256 | [nrf54l15] | |
+| SHA3-384 | [nrf54l15] | |
+| SHA3-512 | [nrf54l15] | |
 
 # HMAC
 

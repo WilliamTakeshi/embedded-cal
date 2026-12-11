@@ -142,7 +142,10 @@ pub use error::ImportError;
 pub use hash::{HashAlgorithm, HashProvider, test_hash_algorithm_sha256};
 pub use hkdf::{HkdfError, HkdfProvider};
 pub use hmac::{HmacAlgorithm, HmacProvider, test_hmac_algorithm_hmacsha256};
-pub use sign::{SignAlgorithm, SignProvider, SignatureInvalid};
+pub use sign::{
+    SignAlgorithm, SignProvider, SignatureInvalid, test_sign_algorithm_ecdsa_p256,
+    test_sign_selftest,
+};
 
 #[allow(
     type_alias_bounds,
@@ -230,4 +233,32 @@ pub trait Cal {
     fn hash(&mut self) -> &mut Self::HashProvider;
     fn hmac(&mut self) -> &mut Self::HmacProvider;
     fn sign(&mut self) -> &mut Self::SignProvider;
+}
+
+impl<C: Cal + ?Sized> Cal for &mut C {
+    type DhProvider = C::DhProvider;
+    type AeadProvider = C::AeadProvider;
+    type HashProvider = C::HashProvider;
+    type HmacProvider = C::HmacProvider;
+    type SignProvider = C::SignProvider;
+
+    fn dh(&mut self) -> &mut Self::DhProvider {
+        (**self).dh()
+    }
+
+    fn aead(&mut self) -> &mut Self::AeadProvider {
+        (**self).aead()
+    }
+
+    fn hash(&mut self) -> &mut Self::HashProvider {
+        (**self).hash()
+    }
+
+    fn hmac(&mut self) -> &mut Self::HmacProvider {
+        (**self).hmac()
+    }
+
+    fn sign(&mut self) -> &mut Self::SignProvider {
+        (**self).sign()
+    }
 }
